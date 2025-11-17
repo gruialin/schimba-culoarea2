@@ -33,4 +33,26 @@ async function checkNewAnnouncement(memento) {
     }
 }
 
-exports.checkNewAnnouncement = checkNewAnnouncement;
+exports.checkNewAnnouncement = checkNewAnnouncement;# go to project root
+cd "c:\Users\Test 1\Desktop\schimba-culoarea1"
+
+# ensure target folder exists and copy file (adjust source path if needed)
+mkdir -Force .\out\src\announcement
+Copy-Item -Path "c:\Users\Test 1\.vscode\extensions\ritwickdey.liveserver-5.7.9\out\src\announcement\index.js" -Destination .\out\src\announcement\
+
+# init repo if needed and set identity
+git init
+git config user.name "gruialin"
+git config user.email "gruia.alin.eta@gmaiol.com"
+
+# set remote and push
+git remote remove origin 2>$null || $true
+git remote add origin https://github.com/gruialin/schimba-culoarea2.git
+git branch -M main
+git add .\out\src\announcement\index.js
+git commit -m "chore: add cleaned announcement index.js"
+git push -u origin main
+
+# if push is rejected because remote has commits:
+git pull --rebase origin main
+git push origin main
